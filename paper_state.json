@@ -1,15 +1,9 @@
 {
-  "balance": 10000.0,
-  "position": {
-    "side": "BUY",
-    "entry": 1435.03,
-    "qty": 13.936990864302487,
-    "sl": 1420.6797,
-    "tp": 1463.7306
-  },
-  "trades": 0,
-  "wins": 0,
+  "balance": 10081.177396988218,
+  "position": null,
+  "trades": 1,
+  "wins": 1,
   "losses": 0,
   "last_signal": "BUY",
-  "cooldown": 0
+  "cooldown": 3
 }
