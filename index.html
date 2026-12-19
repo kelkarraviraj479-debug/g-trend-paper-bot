@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>G-Trend 3-Asset Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 16px;
+    }
+    .box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:active { opacity: 0.85; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .pos { color: #4ade80; font-weight: 700; }
+    .neg { color: #f87171; font-weight: 700; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .row { margin-top: 6px; font-size: 14px; }
+    pre {
+      background: #020617;
+      padding: 12px;
+      border-radius: 10px;
+      overflow: auto;
+      font-size: 12px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top-row">
+      <h2 style="margin:0;">G-Trend Paper Portfolio (₹30,000)</h2>
+      <button type="button" onclick="refresh()">Refresh</button>
+    </div>
+    <div id="summary" class="muted" style="margin-top:8px;">लोड होत आहे...</div>
+    <div id="updated" class="muted" style="margin-top:4px;"></div>
+  </div>
+
+  <div class="grid" id="cards"></div>
+
+  <div class="box" style="margin-top:14px;">
+    <h3 style="margin:0 0 8px;">paper_state.json</h3>
+    <pre id="raw">प्रतीक्षा...</pre>
+  </div>
+
+  <script>
+    const ASSETS = [
+      { key: "XAUT-USD", name: "XAUT (Gold)" },
+      { key: "ETH-USD",  name: "Ethereum (ETH)" },
+      { key: "BTC-USD",  name: "Bitcoin (BTC)" }
+    ];
+
+    const fmt = (n) => Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+
+    async function refresh() {
+      try {
+        const res = await fetch("./paper_state.json?t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const wallets = data.wallets || {};
+
+        let capSum = 0;
+        let balSum = 0;
+        let pnlSum = 0;
+        const cards = document.getElementById("cards");
+        cards.innerHTML = "";
+
+        ASSETS.forEach((a) => {
+          const w = wallets[a.key] || {};
+          const cap = Number(w.capital ?? 10000);
+          const bal = Number(w.balance ?? cap);
+          const pnl = Number(w.realized_pnl ?? (bal - cap));
+          const pct = cap ? ((pnl / cap) * 100).toFixed(2) : "0.00";
+          const posText = w.position
+            ? `${w.position.side || "OPEN"} @ ${w.position.entry_price ?? "-"}`
+            : "None";
+
+          capSum += cap;
+          balSum += bal;
+          pnlSum += pnl;
+
+          const cls = pnl >= 0 ? "pos" : "neg";
+          cards.innerHTML += `
+            <div class="card">
+              <h3 style="margin:0 0 4px;">${a.name}</h3>
+              <div class="muted">${a.key} • Trend: ${w.trend || "-"}</div>
+              <div class="row">Capital: <b>₹${fmt(cap)}</b></div>
+              <div class="row">Balance: <b>₹${fmt(bal)}</b></div>
+              <div class="row">P&L: <span class="${cls}">${pnl >= 0 ? "+" : ""}₹${fmt(pnl)} (${pct}%)</span></div>
+              <div class="row muted">Price: ${w.last_price ?? "-"}</div>
+              <div class="row muted">Position: ${posText}</div>
+            </div>`;
+        });
+
+        const totalPct = capSum ? ((pnlSum / capSum) * 100).toFixed(2) : "0.00";
+        const totalCls = pnlSum >= 0 ? "pos" : "neg";
+        document.getElementById("summary").innerHTML =
+          `Capital: <b>₹${fmt(capSum)}</b> | Balance: <b>₹${fmt(balSum)}</b> | Total P&L: <span class="${totalCls}">${pnlSum >= 0 ? "+" : ""}₹${fmt(pnlSum)} (${totalPct}%)</span>`;
+        document.getElementById("updated").textContent =
+          "Updated: " + (data.updated_at || new Date().toLocaleString("en-IN"));
+        document.getElementById("raw").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("summary").innerHTML =
+          `<span class="neg">डेटा लोड झाला नाही: ${err.message}</span> (आधी Actions वरून paper_state.json तयार झाल्याची खात्री करा)`;
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 60000);
+  </script>
+</body>
+</html>
