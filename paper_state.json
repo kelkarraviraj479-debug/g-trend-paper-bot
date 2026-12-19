@@ -5,5 +5,32 @@
   "wins": 1,
   "losses": 0,
   "last_signal": "BUY",
-  "cooldown": 3
+  "cooldown": 3,
+  "wallets": {
+    "XAUT-USD": {
+      "capital": 10000.0,
+      "balance": 10000.0,
+      "realized_pnl": 0.0,
+      "position": null,
+      "last_price": 3642.65,
+      "trend": "FLAT"
+    },
+    "ETH-USD": {
+      "capital": 10000.0,
+      "balance": 10000.0,
+      "realized_pnl": 0.0,
+      "position": null,
+      "last_price": 1561.98,
+      "trend": "FLAT"
+    },
+    "BTC-USD": {
+      "capital": 10000.0,
+      "balance": 10000.0,
+      "realized_pnl": 0.0,
+      "position": null,
+      "last_price": 47187.0,
+      "trend": "FLAT"
+    }
+  },
+  "updated_at": "2026-12-19T16:03:25.740808+00:00"
 }
