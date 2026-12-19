@@ -1,120 +1,108 @@
 import json
-import os
+from datetime import datetime, timezone
 import requests
-import pandas as pd
 
-BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
-SYMBOL = os.getenv("SYMBOL", "ETH-USD")
 STATE_FILE = "paper_state.json"
+ASSETS = {
+    "XAUT-USD": "tether-gold",
+    "ETH-USD": "ethereum",
+    "BTC-USD": "bitcoin",
+}
+LENGTH = 50
+CAPITAL_PER_ASSET = 10000.0
 
-def load_state():
+
+def load_state() -> dict:
     try:
-        with open(STATE_FILE, "r") as f:
+        with open(STATE_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     except FileNotFoundError:
         return {
-            "balance": 10000.0,
-            "position": None,
-            "trades": 0,
-            "wins": 0,
-            "losses": 0,
-            "last_signal": None,
-            "cooldown": 0,
+            "updated_at": None,
+            "currency": "INR_PAPER",
+            "wallets": {
+                sym: {
+                    "capital": CAPITAL_PER_ASSET,
+                    "balance": CAPITAL_PER_ASSET,
+                    "realized_pnl": 0.0,
+                    "position": None,
+                    "last_price": None,
+                    "trend": "FLAT",
+                }
+                for sym in ASSETS
+            },
         }
 
-def save_state(state):
-    with open(STATE_FILE, "w") as f:
-        json.dump(state, f, indent=2)
 
-def send_telegram(msg: str):
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    r = requests.post(url, json={"chat_id": CHAT_ID, "text": msg, "parse_mode": "HTML"}, timeout=15)
-    r.raise_for_status()
+def fetch_market_prices() -> dict:
+    ids = ",".join(ASSETS.values())
+    url = f"https://api.coingecko.com/api/v3/simple/price?ids={ids}&vs_currencies=usd"
+    resp = requests.get(url, timeout=15)
+    resp.raise_for_status()
+    payload = resp.json()
+    return {sym: float(payload[cg_id]["usd"]) for sym, cg_id in ASSETS.items() if cg_id in payload}
 
-def fetch_closes(symbol: str, granularity: int = 300, limit: int = 120) -> list[float]:
-    url = f"https://api.exchange.coinbase.com/products/{symbol}/candles"
-    r = requests.get(url, params={"granularity": granularity}, timeout=15)
-    r.raise_for_status()
-    rows = r.json()[:limit]
-    rows.reverse()  # जुन्यापासून नवीन कॅन्डलपर्यंत
-    return [float(row[4]) for row in rows]  # close price
 
-def compute_signal(closes: list[float]):
-    s = pd.Series(closes)
-    if len(s) < 55:
-        return None
-    gtrend = s.rolling(50).mean()
-    prev_diff = s.iloc[-2] - gtrend.iloc[-2]
-    curr_diff = s.iloc[-1] - gtrend.iloc[-1]
-    if prev_diff <= 0 and curr_diff > 0:
-        return "BUY"
-    if prev_diff >= 0 and curr_diff < 0:
-        return "SELL"
-    return None
+def step_asset(wallet: dict, price: float) -> dict:
+    capital = float(wallet.get("capital", CAPITAL_PER_ASSET))
+    balance = float(wallet.get("balance", capital))
+    realized_pnl = float(wallet.get("realized_pnl", 0.0))
+    pos = wallet.get("position")
 
-def main():
-    closes = fetch_closes(SYMBOL)
-    price = closes[-1]
+    # साधा paper-trend उदाहरण: आधीच्या किंमतीशी तुलना (इथे तुमचा G-Trend 50 close history लॉजिक जोडा)
+    prev_price = wallet.get("last_price")
+    trend = "FLAT"
+    if prev_price is not None and prev_price > 0:
+        if price > prev_price * 1.001:
+            trend = "UP"
+        elif price < prev_price * 0.999:
+            trend = "DOWN"
+
+    # उदाहरण: UP वर entry, DOWN वर exit (फक्त paper test साठी)
+    if pos is None and trend == "UP":
+        qty = (balance * 0.25) / price
+        pos = {"side": "LONG", "entry_price": price, "qty": round(qty, 6)}
+    elif pos is not None and trend == "DOWN":
+        pnl = (price - float(pos["entry_price"])) * float(pos["qty"])
+        realized_pnl += pnl
+        balance += pnl
+        pos = None
+
+    wallet.update({
+        "capital": capital,
+        "balance": round(balance, 2),
+        "realized_pnl": round(realized_pnl, 2),
+        "position": pos,
+        "last_price": price,
+        "trend": trend,
+    })
+    return wallet
+
+
+def main() -> None:
     state = load_state()
+    prices = fetch_market_prices()
+    wallets = state.setdefault("wallets", {})
 
-    if state["cooldown"] > 0:
-        state["cooldown"] -= 1
+    for sym in ASSETS:
+        if sym not in wallets:
+            wallets[sym] = {
+                "capital": CAPITAL_PER_ASSET,
+                "balance": CAPITAL_PER_ASSET,
+                "realized_pnl": 0.0,
+                "position": None,
+                "last_price": None,
+                "trend": "FLAT",
+            }
+        if sym in prices:
+            step_asset(wallets[sym], prices[sym])
 
-    pos = state["position"]
-    fee_rate = 0.0005
+    state["updated_at"] = datetime.now(timezone.utc).isoformat()
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=2, ensure_ascii=False)
 
-    if pos:
-        closed_reason = None
-        pnl = 0.0
-        if pos["side"] == "BUY":
-            if price <= pos["sl"]:
-                pnl = (pos["sl"] - pos["entry"]) * pos["qty"]
-                closed_reason = "SL Hit"
-            elif price >= pos["tp"]:
-                pnl = (pos["tp"] - pos["entry"]) * pos["qty"]
-                closed_reason = "TP Hit"
-        else:
-            if price >= pos["sl"]:
-                pnl = (pos["entry"] - pos["sl"]) * pos["qty"]
-                closed_reason = "SL Hit"
-            elif price <= pos["tp"]:
-                pnl = (pos["entry"] - pos["tp"]) * pos["qty"]
-                closed_reason = "TP Hit"
+    print("Updated:", state["updated_at"])
 
-        if closed_reason:
-            fee = (pos["entry"] + price) * pos["qty"] * fee_rate
-            net_pnl = pnl - fee
-            state["balance"] += net_pnl
-            state["trades"] += 1
-            state["wins"] += 1 if net_pnl >= 0 else 0
-            state["losses"] += 0 if net_pnl >= 0 else 1
-            state["position"] = None
-            state["cooldown"] = 3
-            save_state(state)
-            send_telegram(
-                f"<b>[EXIT - {closed_reason}]</b> {SYMBOL}\n"
-                f"{pos['side']} | {pos['entry']:.2f} → {price:.2f}\n"
-                f"Net P&L: <b>{net_pnl:+.2f}</b> | Bal: <b>{state['balance']:.2f}</b>"
-            )
-            return
-
-    sig = compute_signal(closes)
-    if sig and pos is None and state["cooldown"] == 0 and sig != state["last_signal"]:
-        risk_amt = state["balance"] * 0.02
-        sl_pct, tp_pct = 0.01, 0.02
-        qty = risk_amt / (price * sl_pct)
-        sl = price * (1 - sl_pct) if sig == "BUY" else price * (1 + sl_pct)
-        tp = price * (1 + tp_pct) if sig == "BUY" else price * (1 - tp_pct)
-
-        state["position"] = {"side": sig, "entry": price, "qty": qty, "sl": sl, "tp": tp}
-        state["last_signal"] = sig
-        save_state(state)
-        send_telegram(
-            f"<b>[ENTRY - {sig}]</b> {SYMBOL}\n"
-            f"Entry: {price:.2f} | SL: {sl:.2f} | TP: {tp:.2f}\n"
-            f"Bal: {state['balance']:.2f}"
-        )
 
 if __name__ == "__main__":
     main()
