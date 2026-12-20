@@ -12,7 +12,7 @@
       "balance": 10000.0,
       "realized_pnl": 0.0,
       "position": null,
-      "last_price": 3641.31,
+      "last_price": 3640.9,
       "trend": "FLAT"
     },
     "ETH-USD": {
@@ -24,21 +24,17 @@
         "entry_price": 1560.95,
         "qty": 1.601589
       },
-      "last_price": 1560.95,
+      "last_price": 1563.54,
       "trend": "UP"
     },
     "BTC-USD": {
       "capital": 10000.0,
-      "balance": 10000.0,
-      "realized_pnl": 0.0,
-      "position": {
-        "side": "LONG",
-        "entry_price": 47093.0,
-        "qty": 0.053086
-      },
-      "last_price": 47093.0,
-      "trend": "UP"
+      "balance": 9995.86,
+      "realized_pnl": -4.14,
+      "position": null,
+      "last_price": 47015.0,
+      "trend": "DOWN"
     }
   },
-  "updated_at": "2026-12-19T23:15:33.562868+00:00"
+  "updated_at": "2026-12-20T01:58:52.235011+00:00"
 }
