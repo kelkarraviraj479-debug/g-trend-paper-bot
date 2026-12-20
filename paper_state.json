@@ -20,8 +20,8 @@
         "qty": 1.374801,
         "hits": []
       },
-      "last_price": 3636.89,
-      "trend": "DOWN",
+      "last_price": 3637.47,
+      "trend": "FLAT",
       "trades": []
     },
     "ETH-USD": {
@@ -37,8 +37,8 @@
         "qty": 3.2186673,
         "hits": []
       },
-      "last_price": 1550.95,
-      "trend": "DOWN",
+      "last_price": 1550.63,
+      "trend": "FLAT",
       "trades": [
         {
           "time": "2026-12-20T06:42:32.060017+00:00",
@@ -62,10 +62,10 @@
         "qty": 0.10723791,
         "hits": []
       },
-      "last_price": 46606.0,
-      "trend": "DOWN",
+      "last_price": 46568.0,
+      "trend": "FLAT",
       "trades": []
     }
   },
-  "updated_at": "2026-12-20T06:42:32.060055+00:00"
+  "updated_at": "2026-12-20T07:51:11.228926+00:00"
 }
