@@ -20,25 +20,25 @@
         "qty": 1.374801,
         "hits": []
       },
-      "last_price": 3638.82,
+      "last_price": 3639.8,
       "trend": "FLAT",
       "trades": []
     },
     "ETH-USD": {
       "capital": 10000.0,
-      "balance": 9929.84,
-      "realized_pnl": -70.16,
+      "balance": 9863.81,
+      "realized_pnl": -136.19,
       "position": {
-        "side": "LONG",
-        "entry_price": 1567.77,
-        "sl": 1559.93115,
-        "risk": 7.83885,
-        "initial_qty": 3.16686823,
-        "qty": 3.16686823,
+        "side": "SHORT",
+        "entry_price": 1546.92,
+        "sl": 1554.6546,
+        "risk": 7.7346,
+        "initial_qty": 3.18820973,
+        "qty": 3.18820973,
         "hits": []
       },
-      "last_price": 1567.77,
-      "trend": "UP",
+      "last_price": 1546.92,
+      "trend": "DOWN",
       "trades": [
         {
           "time": "2026-12-20T06:42:32.060017+00:00",
@@ -53,24 +53,31 @@
           "tag": "SL",
           "price": 1567.77,
           "pnl": -54.14
+        },
+        {
+          "time": "2026-12-20T17:59:49.025384+00:00",
+          "side": "LONG",
+          "tag": "SL",
+          "price": 1546.92,
+          "pnl": -66.03
         }
       ]
     },
     "BTC-USD": {
       "capital": 10000.0,
-      "balance": 9930.98,
-      "realized_pnl": -69.02,
+      "balance": 9874.5,
+      "realized_pnl": -125.5,
       "position": {
-        "side": "LONG",
-        "entry_price": 47211.0,
-        "sl": 46974.945,
-        "risk": 236.055,
-        "initial_qty": 0.10517656,
-        "qty": 0.10517656,
+        "side": "SHORT",
+        "entry_price": 46674.0,
+        "sl": 46907.37,
+        "risk": 233.37,
+        "initial_qty": 0.10578159,
+        "qty": 0.10578159,
         "hits": []
       },
-      "last_price": 47211.0,
-      "trend": "UP",
+      "last_price": 46674.0,
+      "trend": "DOWN",
       "trades": [
         {
           "time": "2026-12-20T13:51:01.914335+00:00",
@@ -78,9 +85,16 @@
           "tag": "SL",
           "price": 47211.0,
           "pnl": -64.88
+        },
+        {
+          "time": "2026-12-20T17:59:49.025406+00:00",
+          "side": "LONG",
+          "tag": "SL",
+          "price": 46674.0,
+          "pnl": -56.48
         }
       ]
     }
   },
-  "updated_at": "2026-12-20T13:51:01.914340+00:00"
+  "updated_at": "2026-12-20T17:59:49.025410+00:00"
 }
