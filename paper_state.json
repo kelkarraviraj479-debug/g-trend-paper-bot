@@ -20,7 +20,7 @@
         "qty": 1.36344436,
         "hits": []
       },
-      "last_price": 3641.54,
+      "last_price": 3608.28,
       "trend": "DOWN",
       "trades": [
         {
@@ -41,20 +41,22 @@
     },
     "ETH-USD": {
       "capital": 10000.0,
-      "balance": 9819.0,
-      "realized_pnl": -181.0,
+      "balance": 9902.71,
+      "realized_pnl": -97.29,
       "position": {
         "side": "SHORT",
         "entry_price": 1529.37,
         "sl": 1529.37,
         "risk": 7.64685,
         "initial_qty": 3.20311483,
-        "qty": 1.9218689,
+        "qty": 0.32031148,
         "hits": [
-          "TP_1:2"
+          "TP_1:2",
+          "TP_1:3",
+          "TP_1:5"
         ]
       },
-      "last_price": 1512.59,
+      "last_price": 1477.1,
       "trend": "DOWN",
       "trades": [
         {
@@ -98,26 +100,41 @@
           "tag": "TP_1:2",
           "price": 1512.59,
           "pnl": 21.5
+        },
+        {
+          "time": "2026-12-21T15:46:55.500383+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:3",
+          "price": 1477.1,
+          "pnl": 50.23
+        },
+        {
+          "time": "2026-12-21T15:46:55.500406+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:5",
+          "price": 1477.1,
+          "pnl": 33.49
         }
       ]
     },
     "BTC-USD": {
       "capital": 10000.0,
-      "balance": 9926.09,
-      "realized_pnl": -73.91,
+      "balance": 9959.54,
+      "realized_pnl": -40.46,
       "position": {
         "side": "SHORT",
         "entry_price": 46674.0,
         "sl": 46674.0,
         "risk": 233.37,
         "initial_qty": 0.10578159,
-        "qty": 0.03173447,
+        "qty": 0.01057815,
         "hits": [
           "TP_1:2",
-          "TP_1:3"
+          "TP_1:3",
+          "TP_1:5"
         ]
       },
-      "last_price": 45735.0,
+      "last_price": 45093.0,
       "trend": "DOWN",
       "trades": [
         {
@@ -147,9 +164,16 @@
           "tag": "TP_1:3",
           "price": 45735.0,
           "pnl": 29.8
+        },
+        {
+          "time": "2026-12-21T15:46:55.500424+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:5",
+          "price": 45093.0,
+          "pnl": 33.45
         }
       ]
     }
   },
-  "updated_at": "2026-12-21T06:17:00.482628+00:00"
+  "updated_at": "2026-12-21T15:46:55.500431+00:00"
 }
