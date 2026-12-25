@@ -20,7 +20,7 @@
         "qty": 1.37672806,
         "hits": []
       },
-      "last_price": 3618.78,
+      "last_price": 3619.83,
       "trend": "FLAT",
       "trades": [
         {
@@ -94,7 +94,7 @@
         "qty": 3.05824889,
         "hits": []
       },
-      "last_price": 1559.6,
+      "last_price": 1573.73,
       "trend": "UP",
       "trades": [
         {
@@ -266,7 +266,7 @@
         "qty": 0.09236762,
         "hits": []
       },
-      "last_price": 49325.0,
+      "last_price": 49690.0,
       "trend": "UP",
       "trades": [
         {
@@ -398,5 +398,5 @@
       ]
     }
   },
-  "updated_at": "2026-12-25T00:56:30.110766+00:00"
+  "updated_at": "2026-12-25T07:26:04.649314+00:00"
 }
