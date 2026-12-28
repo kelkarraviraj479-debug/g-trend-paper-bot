@@ -9,18 +9,20 @@
   "wallets": {
     "XAUT-USD": {
       "capital": 10000.0,
-      "balance": 9950.29,
-      "realized_pnl": -49.71,
+      "balance": 9971.85,
+      "realized_pnl": -28.15,
       "position": {
         "side": "SHORT",
         "entry_price": 3624.85,
-        "sl": 3642.9742499999998,
+        "sl": 3624.85,
         "risk": 18.12425,
         "initial_qty": 1.37250991,
-        "qty": 1.37250991,
-        "hits": []
+        "qty": 0.82350595,
+        "hits": [
+          "TP_1:2"
+        ]
       },
-      "last_price": 3624.85,
+      "last_price": 3585.57,
       "trend": "DOWN",
       "trades": [
         {
@@ -92,46 +94,36 @@
           "tag": "FLIP",
           "price": 3624.85,
           "pnl": -6.99
+        },
+        {
+          "time": "2026-12-28T10:23:40.815263+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:2",
+          "price": 3585.57,
+          "pnl": 21.56
         }
       ]
     },
     "ETH-USD": {
       "capital": 10000.0,
-      "balance": 9530.26,
-      "realized_pnl": -469.74,
+      "balance": 9660.27,
+      "realized_pnl": -339.73,
       "position": {
         "side": "SHORT",
         "entry_price": 1583.64,
-        "sl": 1591.5582000000002,
+        "sl": 1583.64,
         "risk": 7.918200000000001,
         "initial_qty": 3.00897404,
-        "qty": 3.00897404,
-        "hits": []
+        "qty": 0.3008974,
+        "hits": [
+          "TP_1:2",
+          "TP_1:3",
+          "TP_1:5"
+        ]
       },
-      "last_price": 1583.64,
+      "last_price": 1535.63,
       "trend": "DOWN",
       "trades": [
-        {
-          "time": "2026-12-20T06:42:32.060017+00:00",
-          "side": "LONG",
-          "tag": "SL",
-          "price": 1550.95,
-          "pnl": -16.02
-        },
-        {
-          "time": "2026-12-20T13:51:01.914313+00:00",
-          "side": "SHORT",
-          "tag": "SL",
-          "price": 1567.77,
-          "pnl": -54.14
-        },
-        {
-          "time": "2026-12-20T17:59:49.025384+00:00",
-          "side": "LONG",
-          "tag": "SL",
-          "price": 1546.92,
-          "pnl": -66.03
-        },
         {
           "time": "2026-12-20T21:26:35.829928+00:00",
           "side": "SHORT",
@@ -320,23 +312,47 @@
           "tag": "FLIP",
           "price": 1583.64,
           "pnl": 2.94
+        },
+        {
+          "time": "2026-12-28T10:23:40.815321+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:2",
+          "price": 1535.63,
+          "pnl": 57.78
+        },
+        {
+          "time": "2026-12-28T10:23:40.815331+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:3",
+          "price": 1535.63,
+          "pnl": 43.34
+        },
+        {
+          "time": "2026-12-28T10:23:40.815343+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:5",
+          "price": 1535.63,
+          "pnl": 28.89
         }
       ]
     },
     "BTC-USD": {
       "capital": 10000.0,
-      "balance": 8962.71,
-      "realized_pnl": -1037.29,
+      "balance": 9037.28,
+      "realized_pnl": -962.72,
       "position": {
         "side": "SHORT",
         "entry_price": 49468.0,
-        "sl": 49715.34,
+        "sl": 49468.0,
         "risk": 247.34,
         "initial_qty": 0.09059102,
-        "qty": 0.09059102,
-        "hits": []
+        "qty": 0.02717731,
+        "hits": [
+          "TP_1:2",
+          "TP_1:3"
+        ]
       },
-      "last_price": 49468.0,
+      "last_price": 48292.0,
       "trend": "DOWN",
       "trades": [
         {
@@ -520,9 +536,23 @@
           "tag": "SL",
           "price": 49468.0,
           "pnl": -5.96
+        },
+        {
+          "time": "2026-12-28T10:23:40.815370+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:2",
+          "price": 48292.0,
+          "pnl": 42.61
+        },
+        {
+          "time": "2026-12-28T10:23:40.815377+00:00",
+          "side": "SHORT",
+          "tag": "TP_1:3",
+          "price": 48292.0,
+          "pnl": 31.96
         }
       ]
     }
   },
-  "updated_at": "2026-12-27T22:55:30.153899+00:00"
+  "updated_at": "2026-12-28T10:23:40.815388+00:00"
 }
