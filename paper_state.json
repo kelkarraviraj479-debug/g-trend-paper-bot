@@ -9,19 +9,19 @@
   "wallets": {
     "XAUT-USD": {
       "capital": 10000.0,
-      "balance": 10002.21,
-      "realized_pnl": 2.21,
+      "balance": 10029.03,
+      "realized_pnl": 29.03,
       "position": {
-        "side": "SHORT",
-        "entry_price": 3544.15,
-        "sl": 3561.87075,
-        "risk": 17.720750000000002,
-        "initial_qty": 1.4110879,
-        "qty": 1.4110879,
+        "side": "LONG",
+        "entry_price": 3525.14,
+        "sl": 3507.5143,
+        "risk": 17.6257,
+        "initial_qty": 1.42250163,
+        "qty": 1.42250163,
         "hits": []
       },
-      "last_price": 3517.28,
-      "trend": "DOWN",
+      "last_price": 3525.14,
+      "trend": "UP",
       "trades": [
         {
           "time": "2026-12-21T00:36:54.767523+00:00",
@@ -134,32 +134,32 @@
           "tag": "FLIP",
           "price": 3544.15,
           "pnl": -19.06
+        },
+        {
+          "time": "2026-12-31T01:42:39.901478+00:00",
+          "side": "SHORT",
+          "tag": "FLIP",
+          "price": 3525.14,
+          "pnl": 26.82
         }
       ]
     },
     "ETH-USD": {
       "capital": 10000.0,
-      "balance": 9871.22,
-      "realized_pnl": -128.78,
+      "balance": 9609.23,
+      "realized_pnl": -390.77,
       "position": {
-        "side": "SHORT",
-        "entry_price": 1556.11,
-        "sl": 1563.8905499999998,
-        "risk": 7.78055,
-        "initial_qty": 3.17176089,
-        "qty": 3.17176089,
+        "side": "LONG",
+        "entry_price": 1638.71,
+        "sl": 1630.51645,
+        "risk": 8.19355,
+        "initial_qty": 2.9319503,
+        "qty": 2.9319503,
         "hits": []
       },
-      "last_price": 1556.11,
-      "trend": "DOWN",
+      "last_price": 1638.71,
+      "trend": "UP",
       "trades": [
-        {
-          "time": "2026-12-23T02:50:07.475304+00:00",
-          "side": "LONG",
-          "tag": "SL",
-          "price": 1519.04,
-          "pnl": -182.7
-        },
         {
           "time": "2026-12-23T09:14:51.527087+00:00",
           "side": "SHORT",
@@ -362,32 +362,32 @@
           "tag": "FLIP",
           "price": 1556.11,
           "pnl": 5.29
+        },
+        {
+          "time": "2026-12-31T01:42:39.901518+00:00",
+          "side": "SHORT",
+          "tag": "SL",
+          "price": 1638.71,
+          "pnl": -261.99
         }
       ]
     },
     "BTC-USD": {
       "capital": 10000.0,
-      "balance": 9111.3,
-      "realized_pnl": -888.7,
+      "balance": 8855.31,
+      "realized_pnl": -1144.69,
       "position": {
-        "side": "SHORT",
-        "entry_price": 48209.0,
-        "sl": 48450.045,
-        "risk": 241.04500000000002,
-        "initial_qty": 0.09449787,
-        "qty": 0.09449787,
+        "side": "LONG",
+        "entry_price": 50918.0,
+        "sl": 50663.41,
+        "risk": 254.59,
+        "initial_qty": 0.08695653,
+        "qty": 0.08695653,
         "hits": []
       },
-      "last_price": 48209.0,
-      "trend": "DOWN",
+      "last_price": 50918.0,
+      "trend": "UP",
       "trades": [
-        {
-          "time": "2026-12-21T15:46:55.500424+00:00",
-          "side": "SHORT",
-          "tag": "TP_1:5",
-          "price": 45093.0,
-          "pnl": 33.45
-        },
         {
           "time": "2026-12-22T03:34:39.707824+00:00",
           "side": "SHORT",
@@ -590,9 +590,16 @@
           "tag": "FLIP",
           "price": 48209.0,
           "pnl": 3.99
+        },
+        {
+          "time": "2026-12-31T01:42:39.901534+00:00",
+          "side": "SHORT",
+          "tag": "SL",
+          "price": 50918.0,
+          "pnl": -255.99
         }
       ]
     }
   },
-  "updated_at": "2026-12-30T21:09:46.962727+00:00"
+  "updated_at": "2026-12-31T01:42:39.901544+00:00"
 }
