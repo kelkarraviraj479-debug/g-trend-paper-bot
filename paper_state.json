@@ -22,8 +22,8 @@
           "TP_1:2"
         ]
       },
-      "last_price": 3560.81,
-      "trend": "UP",
+      "last_price": 3563.3,
+      "trend": "FLAT",
       "trades": [
         {
           "time": "2026-12-21T00:36:54.767523+00:00",
@@ -155,27 +155,20 @@
     },
     "ETH-USD": {
       "capital": 10000.0,
-      "balance": 9455.51,
-      "realized_pnl": -544.49,
+      "balance": 9404.07,
+      "realized_pnl": -595.93,
       "position": {
-        "side": "SHORT",
-        "entry_price": 1586.28,
-        "sl": 1594.2114,
-        "risk": 7.9314,
-        "initial_qty": 2.98040316,
-        "qty": 2.98040316,
+        "side": "LONG",
+        "entry_price": 1603.54,
+        "sl": 1595.5222999999999,
+        "risk": 8.0177,
+        "initial_qty": 2.93228365,
+        "qty": 2.93228365,
         "hits": []
       },
-      "last_price": 1586.28,
-      "trend": "DOWN",
+      "last_price": 1603.54,
+      "trend": "UP",
       "trades": [
-        {
-          "time": "2026-12-23T16:42:04.745119+00:00",
-          "side": "LONG",
-          "tag": "SL",
-          "price": 1504.08,
-          "pnl": -56.62
-        },
         {
           "time": "2026-12-23T21:37:35.005822+00:00",
           "side": "SHORT",
@@ -378,32 +371,32 @@
           "tag": "SL",
           "price": 1586.28,
           "pnl": -153.72
+        },
+        {
+          "time": "2026-12-31T22:18:49.702770+00:00",
+          "side": "SHORT",
+          "tag": "SL",
+          "price": 1603.54,
+          "pnl": -51.44
         }
       ]
     },
     "BTC-USD": {
       "capital": 10000.0,
-      "balance": 8703.05,
-      "realized_pnl": -1296.95,
+      "balance": 8668.18,
+      "realized_pnl": -1331.82,
       "position": {
-        "side": "SHORT",
-        "entry_price": 49167.0,
-        "sl": 49412.835,
-        "risk": 245.835,
-        "initial_qty": 0.08850498,
-        "qty": 0.08850498,
+        "side": "LONG",
+        "entry_price": 49561.0,
+        "sl": 49313.195,
+        "risk": 247.805,
+        "initial_qty": 0.0874496,
+        "qty": 0.0874496,
         "hits": []
       },
-      "last_price": 49167.0,
-      "trend": "DOWN",
+      "last_price": 49561.0,
+      "trend": "UP",
       "trades": [
-        {
-          "time": "2026-12-22T17:43:37.106520+00:00",
-          "side": "LONG",
-          "tag": "SL",
-          "price": 45010.0,
-          "pnl": -65.69
-        },
         {
           "time": "2026-12-22T22:30:07.023762+00:00",
           "side": "SHORT",
@@ -606,9 +599,16 @@
           "tag": "SL",
           "price": 49167.0,
           "pnl": -152.26
+        },
+        {
+          "time": "2026-12-31T22:18:49.702798+00:00",
+          "side": "SHORT",
+          "tag": "SL",
+          "price": 49561.0,
+          "pnl": -34.87
         }
       ]
     }
   },
-  "updated_at": "2026-12-31T16:45:25.570018+00:00"
+  "updated_at": "2026-12-31T22:18:49.702804+00:00"
 }
